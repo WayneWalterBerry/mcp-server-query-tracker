@@ -1,0 +1,6 @@
+User-agent: *
+Disallow: /admin/
+Disallow: /exports/
+Disallow: /images/
+Disallow: /api/
+Disallow: /vendors/

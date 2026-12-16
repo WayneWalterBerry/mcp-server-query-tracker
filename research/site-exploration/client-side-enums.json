@@ -1,0 +1,25 @@
+{
+  "_source": "Bootstrapped `PHP` JS global on https://querytracker.net (homepage and /agent/<id> pages), captured 2026-12-16.",
+  "_note": "Documents the site's own data model for query/reply tracking. See ../03-data-model-notes.md.",
+  "SENT_TYPE": { "empty": -1, "added": 0, "snail": 1, "email": 2, "form": 3, "live": 4, "ref": 5, "withdraw": 6, "qm": 7, "unknown": 20 },
+  "SENT_TYPE_NAME": {
+    "0": "Added to Query List", "1": "Snail Mail", "2": "E-Mail", "3": "Online Form",
+    "4": "In Person", "5": "Referral / Contest / Pitch", "6": "Withdrawn by Author",
+    "7": "QueryManager Form", "20": "Unknown"
+  },
+  "REPLY_TYPE": { "reject": 4, "partial": 5, "full": 6, "closed": 7, "revise": 9, "offer": 10, "more": 11, "withdraw": 12 },
+  "REPLY_TYPE_NAME": {
+    "4": "Rejected", "5": "Partial or proposal request", "6": "Full request",
+    "7": "Closed / No Response", "9": "Revise and Resubmit", "10": "Offer of representation",
+    "11": "Request Additional Pages", "12": "Withdrawn by Author"
+  },
+  "REJECT_TYPE": { "form": 1, "helpful": 2 },
+  "SUB_TYPE": { "partial": 1, "full": 2 },
+  "SEARCH_SHOW": { "full": 0, "queries": 1, "disregards": 2, "qm": 3, "private": 4, "archive": 5 },
+  "SEARCH_STATUS": {
+    "any": 0, "not_rejects": 1, "added": 2, "outstanding": 11, "rejects": 12, "closed": 13,
+    "requests": 14, "withdraw": 15, "offers": 16, "auto_tracked": 17, "outstandingQ": 18, "outstandingS": 19
+  },
+  "SEARCH_QUERY_METHOD": { "any": 0, "snail": 1, "email": 2, "form": 3, "qm": 4 },
+  "COUNTRIES": ["USA", "UK", "CAN", "AUS", "NZ", "IS", "IRL", "FRA", "other"]
+}

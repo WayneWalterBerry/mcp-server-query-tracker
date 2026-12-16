@@ -1,0 +1,17 @@
+{
+  "_source": "https://apify.com/jungle_synthesizer/querytracker-literary-agent-directory-scraper, captured 2026-12-16.",
+  "_note": "Third-party (not QueryTracker-affiliated) scraper's documented output schema for public /agent/<id> profile pages. See ../02-existing-implementations.md and ../03-data-model-notes.md.",
+  "example_record": {
+    "agent_id": "4901",
+    "agent_name": "Ms. Alice Speilburg",
+    "agency": "Speilburg Literary Agency",
+    "agency_website": "http://speilburgliterary.com",
+    "genres": "Action/Adventure, Crime/Police, Fantasy, Historical, Horror, Mystery, Science Fiction, Thrillers/Suspense",
+    "is_accepting_queries": false,
+    "query_method": "QueryManager",
+    "profile_url": "https://querytracker.net/agent/4901",
+    "social_links": "https://twitter.com/alicespeilburg",
+    "last_updated": "05/16/2026 - Closed to queries."
+  },
+  "known_id_range": { "start": 4901, "end_full_directory": 21852, "approx_active_profiles": "1800-2200" }
+}
