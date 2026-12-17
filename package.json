@@ -1,0 +1,16 @@
+{
+  "name": "mcp-server-query-tracker",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "start": "node src/api/main.ts",
+    "test": "node --test test/api.test.ts",
+    "test:integration": "node --test test/api.integration.test.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^5.8.3"
+  }
+}

@@ -14,11 +14,17 @@ not included in these documents.
 
 ## Documents
 
+- [Local API](local-api.md): setup, HTTP contract, and tests for the standalone
+  read-only search implementation.
 - [Transport and common fields](transport.md): the client-side request wrapper
   and observed response behavior.
 - [Authentication](authentication.md): observed web login and session flow.
 - [Help](help.md): the anonymously tested `help:get` task.
 - [Public directory](directory.md): observed HTML routes and access limits.
+- [Access rules and export](access-and-export.md): public policy observations,
+  CSV/export distinctions, and remaining permission and coverage questions.
+- [Implementation evidence](implementation-evidence.md): prioritized
+  observed behavior, anonymous access checks, and safe owner-assisted gaps.
 - [`/agents/` member page APIs](agents-page.md): search payload, response
   fields, and autocomplete.
 - [Agent search schema](agent-search-schema.md): observed row types and

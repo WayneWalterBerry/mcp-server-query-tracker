@@ -13,6 +13,7 @@
 | Name | Role | Charter | Status |
 |------|------|---------|--------|
 | Lambert | Research & Documentation | `.squad/agents/lambert/charter.md` | Active |
+| Parker | API & MCP Developer | `.squad/agents/parker/charter.md` | Active |
 
 ## Project Context
 

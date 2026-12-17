@@ -6,6 +6,10 @@
     "2026-12-16-research-documentation": {
       "universe": "Alien",
       "agents": ["Lambert"]
+    },
+    "2026-12-16-api-mcp-development": {
+      "universe": "Alien",
+      "agents": ["Lambert", "Parker"]
     }
   }
 }

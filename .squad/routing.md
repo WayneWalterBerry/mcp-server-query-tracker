@@ -7,6 +7,7 @@ How to decide who handles what.
 | Work Type | Route To | Examples |
 |-----------|----------|----------|
 | Research and documentation | Lambert | Investigate sources, write research notes, maintain project documentation |
+| API and MCP server development | Parker | Implement the API layer, local MCP server, and associated tests |
 | {domain 1} | {Name} | {example tasks} |
 | {domain 2} | {Name} | {example tasks} |
 | {domain 3} | {Name} | {example tasks} |

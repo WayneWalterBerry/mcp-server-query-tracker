@@ -2,9 +2,9 @@
 
 An [MCP (Model Context Protocol)](https://modelcontextprotocol.io) server for [querytracker.net](https://querytracker.net), so AI assistants can read and work with your QueryTracker data.
 
-> **Status:** Early planning. Nothing is implemented yet. This document describes the intended design.
+> **Status:** The standalone read-only agent-search API is implemented. The MCP server and other capabilities remain planned.
 >
-> See [research/](/C:/src/mcp-server-query-tracker/research) for an investigation into whether querytracker.net has an official API, prior art on GitHub, and the legal/ethical constraints that shape the design below. **Short version: there is no official API**, so the "API layer" below is necessarily a wrapper around public pages, not a documented upstream service.
+> See [research/](/C:/src/mcp-server-query-tracker/research) for an investigation into API availability, prior art, and legal and ethical constraints. No official developer API was found; the site's internal API is undocumented and unofficial.
 
 ## Goal
 
@@ -45,28 +45,77 @@ The exact tool set depends on what querytracker.net data can be accessed. Candid
 | `search_agents` | Search literary agents/agencies |
 | `get_agent` | Details for a single agent |
 | `list_queries` | List the user's tracked queries |
-| `get_query` | Details and status history for a query |
+| `get_query` | Query details and observed submission and reply status fields |
 | `get_statistics` | Response times and request/rejection stats |
 
 These are placeholders and will be revised once the data source is confirmed.
 
-## Repository layout (proposed)
+The first planned MCP capability is authenticated agent search and filtering;
+the standalone API layer now supports this search.
+See the [search and filter API research](docs/api/agents-page.md#first-mcp-capability-search-and-filter-agents)
+for the upstream request, supported observations, and unverified filters.
+
+### Potential read-only API calls
+
+Research from 2026-12-16 suggests an implementation could potentially expose
+the following operations; only agent search is currently implemented:
+
+- **Public data:** List pages of literary agents and retrieve public agent
+  profiles, including sampled agency, location, query method, and genre information.
+- **Authenticated account:** Search agents and agencies by name, paginate
+  results, and retrieve name autocomplete suggestions.
+- **Authenticated account:** List the active project's tracked queries and
+  retrieve a query's observed submission and reply status and date fields.
+- **Authenticated account:** List projects, retrieve project details and tags,
+  and retrieve query notes, reminders, archive settings, and agent watch settings.
+
+Authenticated behavior was observed in one owner's account. The undocumented
+upstream API can change without notice; member features may depend on account
+access. Anonymous requests to the tested internal API tasks returned a session
+reload response, not the requested data. Authentication, permissions,
+pagination edge cases, and errors need careful handling.
+
+Complete query history, query letters, cross-project behavior, publisher
+queries, and statistics are not sufficiently verified to promise. Creating or
+updating data is outside this assessment. See
+[implementation evidence](docs/api/implementation-evidence.md) and
+[query detail schemas](docs/api/query-detail-schemas.md) for details.
+
+## Repository layout
 
 ```
 mcp-server-query-tracker/
-├── api/          # Layer 1: API layer
-├── mcp-server/   # Layer 2: local MCP server
+├── src/api/      # Layer 1: standalone local HTTP API
+├── src/mcp-server/ # Layer 2: future local MCP server
+├── test/         # Isolated and opt-in live integration tests
 ├── docs/         # Design notes and API reference
 └── README.md
 ```
 
 ## Getting started
 
-Setup instructions will be added once the first implementation lands. The intended flow:
+Requires Node.js 24 or newer. From PowerShell:
 
-1. Configure credentials for querytracker.net (environment variables).
-2. Start the API layer.
-3. Add the local MCP server to your MCP client configuration, for example:
+```powershell
+npm install
+$env:QUERYTRACKER_USERNAME = '<your username>'
+$env:QUERYTRACKER_PASSWORD = '<your password>'
+npm start
+```
+
+In another terminal:
+
+```powershell
+Invoke-RestMethod 'http://127.0.0.1:3000/agents?name=David&itemsPerPage=10'
+```
+
+Avoid saving credentials in shell history or source files. The process binds only
+to `127.0.0.1`; there is no local authentication, so other local processes can
+read account-sensitive results. Responses may include private query fields and
+access codes; do not log or publish them. See the [API contract and tests](docs/api/local-api.md)
+for configuration, filters, limitations, and safe live-test setup.
+
+The future MCP server could be configured along these lines; it does not exist yet:
 
 ```json
 {
@@ -84,8 +133,9 @@ Setup instructions will be added once the first implementation lands. The intend
 ## Roadmap
 
 - [x] Determine how to access querytracker.net data — see [research/](/C:/src/mcp-server-query-tracker/research): no official API exists; see [research/05-recommendations.md](/C:/src/mcp-server-query-tracker/research/05-recommendations.md) for the recommended approach.
-- [ ] Choose language/runtime and project structure
-- [ ] Implement the API layer with authentication and core read endpoints
+- [x] Choose language/runtime and project structure (TypeScript / Node.js)
+- [ ] Implement authenticated agent search and filtering as the first MCP capability
+- [ ] Implement the API layer with authentication and core read endpoints (agent search available)
 - [ ] Implement the local MCP server and tools
 - [ ] Tests, error handling, and rate limiting
 - [ ] Packaging and usage documentation

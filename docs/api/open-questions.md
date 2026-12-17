@@ -9,7 +9,9 @@
 - How are `retryAttempt`, `msgCounter`, `tz`, and `v` validated or used
   server-side, beyond the observed `help:get` cases?
 - What permission or agreement would QueryTracker require for an integration,
-  given that its `robots.txt` disallows `/api/`?
+  including automation, retention and redistribution? `robots.txt` disallows
+  `/api/` but does not itself grant permission for other paths; see
+  [access-and-export.md](access-and-export.md).
 
 ## Public directory
 
@@ -28,6 +30,12 @@
   multiple selections? The member page labels ID `15` Literary Fiction.
 - What are `agents:get_names` result limits and error behaviors? The tested
   anonymous request returned `reload: 1`.
+- How are authenticated zero-match searches represented, and which profile
+  fields and icon variants occur across the wider directory? An authenticated
+  unmatched name returned `rows: []` with zero counts, but the exact zero
+  types and other filters remain unverified. A sampled out-of-range anonymous
+  HTML page had an empty table, and a nonexistent profile returned an HTML
+  not-found message with HTTP 200; see [directory.md](directory.md).
 
 ## Help
 
@@ -49,4 +57,11 @@
 - Why did authenticated `agency:query_count` and `agency:queries` return
   only common counter fields for the sampled agency?
 - How do agent and publisher query objects differ, and how are status history
-  and projects represented?
+  and projects represented? The public UI documents one query list per
+  project, but API project switching, cross-project scope, and full historical
+  change coverage remain unverified; see
+  [implementation-evidence.md](implementation-evidence.md).
+- Is the privacy-policy CSV request distinct from the Premium menu export,
+  who is eligible, and do either include letters, history, projects, and
+  statistics? Neither public source specifies a complete schema; see
+  [access-and-export.md](access-and-export.md).
